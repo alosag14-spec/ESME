@@ -1,0 +1,1096 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ESME - Estructuras Mecánicas de México</title>
+  <meta name="description" content="Empresa 100% mexicana con más de 30 años de experiencia en la industria metal mecánica. Puertas automáticas, cortinas metálicas, herrería industrial y estructuras." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&family=Roboto:wght@400;500;700;900&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --verde: #397115;
+      --verde-claro: #71bf44;
+      --verde-oscuro: #2a5410;
+      --gris-oscuro: #191919;
+      --gris-medio: #4a4a4a;
+      --gris-claro: #f2f2f2;
+      --blanco: #ffffff;
+      --negro: #111111;
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: 'Open Sans', sans-serif;
+      font-size: 15px;
+      line-height: 1.7;
+      color: var(--gris-medio);
+      background: var(--blanco);
+    }
+
+    h1, h2, h3, h4, h5 {
+      font-family: 'Roboto', sans-serif;
+      color: var(--negro);
+      line-height: 1.2;
+    }
+
+    a { text-decoration: none; color: inherit; }
+    img { display: block; max-width: 100%; }
+
+    /* ── NAV ─────────────────────────────────────── */
+    nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 1000;
+      background: rgba(255,255,255,0.97);
+      border-bottom: 3px solid var(--verde);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0 40px;
+      height: 72px;
+      box-shadow: 0 2px 20px rgba(0,0,0,0.08);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .logo img {
+      height: 48px;
+      width: auto;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 6px;
+      list-style: none;
+      align-items: center;
+    }
+
+    .nav-links a {
+      font-family: 'Roboto', sans-serif;
+      font-size: 13px;
+      font-weight: 500;
+      color: var(--gris-oscuro);
+      padding: 8px 14px;
+      border-radius: 4px;
+      transition: background 0.2s, color 0.2s;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .nav-links a:hover {
+      background: var(--verde);
+      color: white;
+    }
+
+    .nav-cta a {
+      background: var(--verde);
+      color: white !important;
+      font-weight: 700;
+    }
+
+    .nav-cta a:hover {
+      background: var(--verde-oscuro) !important;
+    }
+
+    /* ── HERO ────────────────────────────────────── */
+    .hero {
+      margin-top: 72px;
+      min-height: 86vh;
+      background:
+        linear-gradient(135deg, rgba(25,25,25,0.82) 0%, rgba(57,113,21,0.65) 100%),
+        url('banner-06.jpg') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      padding: 80px 40px;
+    }
+
+    .hero-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .hero-badge {
+      display: inline-block;
+      background: var(--verde-claro);
+      color: white;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      padding: 6px 16px;
+      border-radius: 2px;
+      margin-bottom: 24px;
+    }
+
+    .hero h1 {
+      font-size: clamp(36px, 5vw, 62px);
+      font-weight: 900;
+      color: white;
+      max-width: 720px;
+      margin-bottom: 20px;
+      line-height: 1.1;
+    }
+
+    .hero h1 span { color: var(--verde-claro); }
+
+    .hero p {
+      font-size: 18px;
+      color: rgba(255,255,255,0.85);
+      max-width: 540px;
+      margin-bottom: 36px;
+      font-weight: 300;
+    }
+
+    .hero-buttons {
+      display: flex;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-block;
+      padding: 14px 32px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      border-radius: 3px;
+      transition: all 0.2s;
+      cursor: pointer;
+    }
+
+    .btn-primary {
+      background: var(--verde);
+      color: white;
+      border: 2px solid var(--verde);
+    }
+
+    .btn-primary:hover {
+      background: var(--verde-oscuro);
+      border-color: var(--verde-oscuro);
+    }
+
+    .btn-outline {
+      background: transparent;
+      color: white;
+      border: 2px solid rgba(255,255,255,0.7);
+    }
+
+    .btn-outline:hover {
+      background: white;
+      color: var(--negro);
+    }
+
+    .hero-stats {
+      display: flex;
+      gap: 48px;
+      margin-top: 64px;
+      flex-wrap: wrap;
+    }
+
+    .stat { color: white; }
+
+    .stat-num {
+      font-family: 'Roboto', sans-serif;
+      font-size: 42px;
+      font-weight: 900;
+      color: var(--verde-claro);
+      line-height: 1;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.7);
+      margin-top: 4px;
+    }
+
+    /* ── SECCIÓN GENÉRICA ────────────────────────── */
+    section { padding: 90px 40px; }
+
+    .container {
+      max-width: 1100px;
+      margin: 0 auto;
+      width: 100%;
+    }
+
+    .section-label {
+      display: inline-block;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: var(--verde);
+      margin-bottom: 12px;
+    }
+
+    .section-title {
+      font-size: clamp(28px, 3.5vw, 42px);
+      font-weight: 900;
+      margin-bottom: 16px;
+    }
+
+    .section-sub {
+      font-size: 16px;
+      color: var(--gris-medio);
+      max-width: 560px;
+      margin-bottom: 56px;
+    }
+
+    /* ── SERVICIOS ───────────────────────────────── */
+    .servicios {
+      background: var(--blanco);
+    }
+
+    .servicios-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 24px;
+    }
+
+    .servicio-card {
+      border: 1px solid #e0e0e0;
+      border-radius: 6px;
+      overflow: hidden;
+      transition: box-shadow 0.25s, transform 0.25s;
+      background: white;
+    }
+
+    .servicio-card:hover {
+      box-shadow: 0 12px 40px rgba(57,113,21,0.15);
+      transform: translateY(-4px);
+    }
+
+    .servicio-img {
+      height: 200px;
+      background: var(--gris-oscuro);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .servicio-img img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      transition: transform 0.4s;
+    }
+
+    .servicio-card:hover .servicio-img img {
+      transform: scale(1.05);
+    }
+
+    .servicio-body {
+      padding: 28px 24px;
+    }
+
+    .servicio-icon {
+      width: 44px;
+      height: 44px;
+      background: var(--verde);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-bottom: 16px;
+    }
+
+    .servicio-icon svg {
+      width: 22px;
+      height: 22px;
+      fill: white;
+    }
+
+    .servicio-card h3 {
+      font-size: 18px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .servicio-card p {
+      font-size: 14px;
+      color: var(--gris-medio);
+      line-height: 1.6;
+      margin-bottom: 18px;
+    }
+
+    .servicio-link {
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--verde);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      transition: gap 0.2s;
+    }
+
+    .servicio-link:hover { gap: 10px; }
+
+    /* ── TIPOS DE PUERTAS ────────────────────────── */
+    .tipos {
+      background: var(--gris-oscuro);
+      color: white;
+    }
+
+    .tipos .section-title { color: white; }
+
+    .tipos-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 2px;
+    }
+
+    .tipo-item {
+      position: relative;
+      height: 300px;
+      overflow: hidden;
+    }
+
+    .tipo-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      filter: brightness(0.6);
+      transition: filter 0.3s, transform 0.4s;
+    }
+
+    .tipo-item:hover img {
+      filter: brightness(0.5);
+      transform: scale(1.04);
+    }
+
+    .tipo-overlay {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 28px 24px;
+      background: linear-gradient(transparent, rgba(0,0,0,0.7));
+    }
+
+    .tipo-overlay h3 {
+      color: white;
+      font-size: 20px;
+      font-weight: 700;
+    }
+
+    .tipo-overlay span {
+      font-size: 12px;
+      color: var(--verde-claro);
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      font-weight: 600;
+    }
+
+    /* ── NOSOTROS ────────────────────────────────── */
+    .nosotros {
+      background: var(--gris-claro);
+    }
+
+    .nosotros-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 64px;
+      align-items: center;
+    }
+
+    .nosotros-img-wrap {
+      position: relative;
+    }
+
+    .nosotros-img-wrap img {
+      width: 100%;
+      border-radius: 4px;
+    }
+
+    .nosotros-badge {
+      position: absolute;
+      bottom: -24px;
+      right: -24px;
+      background: var(--verde);
+      color: white;
+      padding: 28px;
+      border-radius: 4px;
+      text-align: center;
+    }
+
+    .nosotros-badge .num {
+      font-family: 'Roboto', sans-serif;
+      font-size: 48px;
+      font-weight: 900;
+      line-height: 1;
+    }
+
+    .nosotros-badge .label {
+      font-size: 11px;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .nosotros-content .section-sub { margin-bottom: 32px; }
+
+    .checkmarks {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      margin-bottom: 36px;
+    }
+
+    .checkmarks li {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      font-size: 15px;
+    }
+
+    .checkmarks li::before {
+      content: '';
+      display: block;
+      width: 20px;
+      height: 20px;
+      min-width: 20px;
+      background: var(--verde);
+      border-radius: 50%;
+      position: relative;
+      top: 2px;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='white'%3E%3Cpath d='M9 16.17L4.83 12l-1.42 1.41L9 19 21 7l-1.41-1.41L9 16.17z'/%3E%3C/svg%3E");
+      background-size: 14px;
+      background-repeat: no-repeat;
+      background-position: center;
+    }
+
+    /* ── POR QUÉ ESME ────────────────────────────── */
+    .porque {
+      background: white;
+    }
+
+    .porque-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 32px;
+    }
+
+    .porque-card {
+      text-align: center;
+      padding: 40px 24px;
+      border-top: 4px solid var(--gris-claro);
+      transition: border-color 0.2s;
+    }
+
+    .porque-card:hover {
+      border-color: var(--verde);
+    }
+
+    .porque-card .icon-circle {
+      width: 64px;
+      height: 64px;
+      background: var(--gris-claro);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 20px;
+      transition: background 0.2s;
+    }
+
+    .porque-card:hover .icon-circle {
+      background: var(--verde);
+    }
+
+    .porque-card:hover .icon-circle svg {
+      fill: white;
+    }
+
+    .porque-card .icon-circle svg {
+      width: 28px;
+      height: 28px;
+      fill: var(--verde);
+      transition: fill 0.2s;
+    }
+
+    .porque-card h4 {
+      font-size: 17px;
+      font-weight: 700;
+      margin-bottom: 10px;
+    }
+
+    .porque-card p {
+      font-size: 14px;
+      color: var(--gris-medio);
+      line-height: 1.6;
+    }
+
+    /* ── CONTACTO ────────────────────────────────── */
+    .contacto {
+      background: var(--gris-oscuro);
+      color: white;
+    }
+
+    .contacto .section-title { color: white; }
+    .contacto .section-sub { color: rgba(255,255,255,0.65); }
+
+    .contacto-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: 64px;
+      align-items: start;
+    }
+
+    .contacto-info {
+      display: flex;
+      flex-direction: column;
+      gap: 32px;
+    }
+
+    .contacto-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 18px;
+    }
+
+    .contacto-item .icon {
+      width: 44px;
+      height: 44px;
+      min-width: 44px;
+      background: var(--verde);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .contacto-item .icon svg {
+      width: 20px;
+      height: 20px;
+      fill: white;
+    }
+
+    .contacto-item h5 {
+      color: white;
+      font-size: 14px;
+      font-weight: 700;
+      margin-bottom: 4px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .contacto-item p, .contacto-item a {
+      font-size: 15px;
+      color: rgba(255,255,255,0.7);
+      line-height: 1.6;
+    }
+
+    .contacto-item a:hover { color: var(--verde-claro); }
+
+    .contacto-form {
+      background: white;
+      border-radius: 6px;
+      padding: 40px;
+    }
+
+    .contacto-form h3 {
+      font-size: 22px;
+      margin-bottom: 24px;
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+
+    .form-group {
+      margin-bottom: 16px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.5px;
+      text-transform: uppercase;
+      color: var(--gris-medio);
+      margin-bottom: 6px;
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 12px 16px;
+      border: 1.5px solid #ddd;
+      border-radius: 4px;
+      font-family: 'Open Sans', sans-serif;
+      font-size: 14px;
+      color: var(--negro);
+      transition: border-color 0.2s;
+      background: white;
+    }
+
+    .form-group input:focus,
+    .form-group select:focus,
+    .form-group textarea:focus {
+      outline: none;
+      border-color: var(--verde);
+    }
+
+    .form-group textarea {
+      height: 110px;
+      resize: vertical;
+    }
+
+    .form-submit {
+      width: 100%;
+      padding: 14px;
+      background: var(--verde);
+      color: white;
+      border: none;
+      border-radius: 4px;
+      font-family: 'Roboto', sans-serif;
+      font-size: 14px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.2s;
+      margin-top: 8px;
+    }
+
+    .form-submit:hover { background: var(--verde-oscuro); }
+
+    /* ── FOOTER ──────────────────────────────────── */
+    footer {
+      background: #0f0f0f;
+      color: rgba(255,255,255,0.5);
+      padding: 32px 40px;
+    }
+
+    .footer-inner {
+      max-width: 1100px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .footer-logo {
+      display: flex;
+      align-items: center;
+    }
+
+    .footer-logo img {
+      height: 40px;
+      width: auto;
+    }
+
+    footer p {
+      font-size: 13px;
+    }
+
+    .footer-links {
+      display: flex;
+      gap: 20px;
+      list-style: none;
+      flex-wrap: wrap;
+    }
+
+    .footer-links a {
+      font-size: 13px;
+      color: rgba(255,255,255,0.4);
+      transition: color 0.2s;
+    }
+
+    .footer-links a:hover { color: var(--verde-claro); }
+
+    /* ── RESPONSIVE ──────────────────────────────── */
+    @media (max-width: 900px) {
+      .nosotros-grid,
+      .contacto-grid { grid-template-columns: 1fr; }
+
+      .tipos-grid { grid-template-columns: 1fr; }
+      .tipo-item { height: 240px; }
+
+      .porque-grid { grid-template-columns: 1fr 1fr; }
+
+      .nosotros-badge {
+        position: static;
+        display: inline-flex;
+        flex-direction: column;
+        margin-top: 16px;
+      }
+    }
+
+    @media (max-width: 640px) {
+      nav { padding: 0 20px; }
+      section { padding: 64px 20px; }
+      .hero { padding: 60px 20px; }
+      .hero-stats { gap: 28px; }
+      .porque-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+      .contacto-form { padding: 24px 20px; }
+      footer { padding: 24px 20px; }
+      .footer-inner { flex-direction: column; align-items: flex-start; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── NAVEGACIÓN ────────────────────────────────── -->
+<nav>
+  <a href="#inicio" class="logo">
+    <img src="logo-main.jpg" alt="ESME - Estructuras Mecánicas de México" />
+  </a>
+  <ul class="nav-links">
+    <li><a href="#inicio">Inicio</a></li>
+    <li><a href="#servicios">Servicios</a></li>
+    <li><a href="#puertas">Puertas</a></li>
+    <li><a href="#nosotros">Nosotros</a></li>
+    <li class="nav-cta"><a href="#contacto">Contacto</a></li>
+  </ul>
+</nav>
+
+<!-- ── HERO ──────────────────────────────────────── -->
+<section id="inicio" class="hero">
+  <div class="hero-inner">
+    <span class="hero-badge">Empresa 100% Mexicana</span>
+    <h1>Puertas automáticas y <span>estructuras metálicas</span> de alta ingeniería</h1>
+    <p>Más de 30 años fabricando e instalando soluciones en acero para industria, comercio y residencial en todo México.</p>
+    <div class="hero-buttons">
+      <a href="#servicios" class="btn btn-primary">Ver servicios</a>
+      <a href="#contacto" class="btn btn-outline">Solicitar cotización</a>
+    </div>
+    <div class="hero-stats">
+      <div class="stat">
+        <div class="stat-num">30+</div>
+        <div class="stat-label">Años de experiencia</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">100%</div>
+        <div class="stat-label">Mexicana</div>
+      </div>
+      <div class="stat">
+        <div class="stat-num">4</div>
+        <div class="stat-label">Líneas de producto</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── SERVICIOS ──────────────────────────────────── -->
+<section id="servicios" class="servicios">
+  <div class="container">
+    <span class="section-label">Lo que hacemos</span>
+    <h2 class="section-title">Nuestros servicios</h2>
+    <p class="section-sub">Fabricación, instalación y mantenimiento de estructuras metálicas y sistemas de acceso automatizados.</p>
+
+    <div class="servicios-grid">
+
+      <!-- Puertas Automáticas -->
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="img-01.jpg" alt="Puertas Automáticas" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 14l-5-5 1.41-1.41L11 14.17l7.59-7.59L20 8l-8 9z"/></svg>
+          </div>
+          <h3>Puertas Automáticas</h3>
+          <p>Levadizas, abatibles y corredizas con automatización de alta durabilidad. Ideales para accesos industriales, comerciales y residenciales.</p>
+          <a href="#puertas" class="servicio-link">Ver tipos &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- Cortinas -->
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="img-02.jpg" alt="Cortinas Metálicas" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M3 5v14h18V5H3zm16 12H5V7h14v10zM7 9h10v2H7zm0 4h7v2H7z"/></svg>
+          </div>
+          <h3>Cortinas Metálicas</h3>
+          <p>Cortinas de acero galvanizado para locales comerciales, bodegas e industria. Manual o motorizada con distintos acabados disponibles.</p>
+          <a href="#contacto" class="servicio-link">Cotizar &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- Herrería Industrial -->
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="img-03.jpg" alt="Herrería Industrial" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M22.7 19l-9.1-9.1c.9-2.3.4-5-1.5-6.9-2-2-5-2.4-7.4-1.3L9 6 6 9 1.6 4.7C.4 7.1.9 10.1 2.9 12.1c1.9 1.9 4.6 2.4 6.9 1.5l9.1 9.1c.4.4 1 .4 1.4 0l2.3-2.3c.5-.4.5-1.1.1-1.4z"/></svg>
+          </div>
+          <h3>Herrería Industrial</h3>
+          <p>Fabricación de rejas, barandales, escaleras, puertas en herrería y elementos metálicos a medida para proyectos industriales y comerciales.</p>
+          <a href="#contacto" class="servicio-link">Cotizar &rsaquo;</a>
+        </div>
+      </div>
+
+      <!-- Estructuras -->
+      <div class="servicio-card">
+        <div class="servicio-img">
+          <img src="img-04.jpg" alt="Estructuras Metálicas" />
+        </div>
+        <div class="servicio-body">
+          <div class="servicio-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 7V3H2v18h20V7H12zM6 19H4v-2h2v2zm0-4H4v-2h2v2zm0-4H4V9h2v2zm0-4H4V5h2v2zm4 12H8v-2h2v2zm0-4H8v-2h2v2zm0-4H8V9h2v2zm0-4H8V5h2v2zm10 12h-8v-2h2v-2h-2v-2h2v-2h-2V9h8v10zm-2-8h-2v2h2v-2zm0 4h-2v2h2v-2z"/></svg>
+          </div>
+          <h3>Estructuras Metálicas</h3>
+          <p>Diseño y fabricación de estructuras de acero para naves industriales, techos, mezzanines, pasarelas y cualquier proyecto de construcción metálica.</p>
+          <a href="#contacto" class="servicio-link">Cotizar &rsaquo;</a>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── TIPOS DE PUERTAS ───────────────────────────── -->
+<section id="puertas" class="tipos">
+  <div class="container">
+    <span class="section-label" style="color: var(--verde-claro);">Puertas automáticas</span>
+    <h2 class="section-title">Tres sistemas de apertura</h2>
+    <p class="section-sub" style="color: rgba(255,255,255,0.6); margin-bottom: 40px;">Cada proyecto es diferente. Elegimos el sistema más adecuado para tu acceso, dimensiones y uso.</p>
+  </div>
+  <div class="tipos-grid">
+    <div class="tipo-item">
+      <img src="banner-01.jpg" alt="Puerta Levadiza" />
+      <div class="tipo-overlay">
+        <span>Puertas automáticas</span>
+        <h3>Levadizas</h3>
+      </div>
+    </div>
+    <div class="tipo-item">
+      <img src="banner-03.jpg" alt="Puerta Abatible" />
+      <div class="tipo-overlay">
+        <span>Puertas automáticas</span>
+        <h3>Abatibles</h3>
+      </div>
+    </div>
+    <div class="tipo-item">
+      <img src="banner-04.jpg" alt="Puerta Corrediza" />
+      <div class="tipo-overlay">
+        <span>Puertas automáticas</span>
+        <h3>Corredizas</h3>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── NOSOTROS ───────────────────────────────────── -->
+<section id="nosotros" class="nosotros">
+  <div class="container">
+    <div class="nosotros-grid">
+      <div class="nosotros-img-wrap">
+        <img src="img-04.jpg" alt="ESME - Estructuras Mecánicas" />
+        <div class="nosotros-badge">
+          <div class="num">30+</div>
+          <div class="label">Años en la industria</div>
+        </div>
+      </div>
+      <div class="nosotros-content">
+        <span class="section-label">Quiénes somos</span>
+        <h2 class="section-title">Empresa 100% mexicana con experiencia comprobada</h2>
+        <p class="section-sub">ESME — Estructuras Mecánicas de México — nació con el objetivo de proveer soluciones de alta calidad en la industria metal mecánica. Desde nuestras instalaciones en Tlalnepantla de Baz, Estado de México, atendemos proyectos a nivel nacional.</p>
+        <ul class="checkmarks">
+          <li>Más de 30 años de experiencia en la industria metalmecánica</li>
+          <li>Fabricación propia en planta — control de calidad directo</li>
+          <li>Atención a proyectos industriales, comerciales y residenciales</li>
+          <li>Instalación y mantenimiento preventivo y correctivo</li>
+          <li>Asesoría técnica sin costo desde el primer contacto</li>
+        </ul>
+        <a href="#contacto" class="btn btn-primary">Contactar a un asesor</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ── POR QUÉ ESME ───────────────────────────────── -->
+<section class="porque">
+  <div class="container">
+    <span class="section-label">Nuestras ventajas</span>
+    <h2 class="section-title">¿Por qué elegir ESME?</h2>
+    <p class="section-sub">Tres décadas en el mercado nos han dado la experiencia para resolver proyectos simples y complejos con la misma calidad.</p>
+
+    <div class="porque-grid">
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 1L3 5v6c0 5.55 3.84 10.74 9 12 5.16-1.26 9-6.45 9-12V5l-9-4z"/></svg>
+        </div>
+        <h4>Calidad garantizada</h4>
+        <p>Materiales de primera calidad y procesos de fabricación supervisados que cumplen las normas de la industria metalmecánica.</p>
+      </div>
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 14.5v-9l6 4.5-6 4.5z"/></svg>
+        </div>
+        <h4>Entrega en tiempo</h4>
+        <p>Tiempos de fabricación e instalación establecidos desde el inicio del proyecto. Cumplimos los plazos pactados con el cliente.</p>
+      </div>
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+        </div>
+        <h4>Servicio postventa</h4>
+        <p>Mantenimiento preventivo y correctivo para todos nuestros productos. Un cliente de ESME siempre tiene soporte disponible.</p>
+      </div>
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M19 3H5c-1.1 0-2 .9-2 2v14c0 1.1.9 2 2 2h14c1.1 0 2-.9 2-2V5c0-1.1-.9-2-2-2zm-7 3c1.93 0 3.5 1.57 3.5 3.5S13.93 13 12 13s-3.5-1.57-3.5-3.5S10.07 6 12 6zm7 13H5v-.23c0-.62.28-1.2.76-1.58C7.47 15.82 9.64 15 12 15s4.53.82 6.24 2.19c.48.38.76.97.76 1.58V19z"/></svg>
+        </div>
+        <h4>Asesoría personalizada</h4>
+        <p>Nuestros ingenieros analizan tu proyecto, te recomiendan la solución más adecuada y te acompañan en todo el proceso.</p>
+      </div>
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+        </div>
+        <h4>30+ años de trayectoria</h4>
+        <p>Tres décadas en la industria respaldan cada proyecto que entregamos. La experiencia no se improvisa.</p>
+      </div>
+
+      <div class="porque-card">
+        <div class="icon-circle">
+          <svg viewBox="0 0 24 24"><path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/></svg>
+        </div>
+        <h4>Fabricación nacional</h4>
+        <p>Todo se fabrica en México. Apoyo a la industria local con materiales nacionales y mano de obra calificada.</p>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── CONTACTO ───────────────────────────────────── -->
+<section id="contacto" class="contacto">
+  <div class="container">
+    <span class="section-label" style="color: var(--verde-claro);">Estamos para ayudarte</span>
+    <h2 class="section-title">Solicita tu cotización</h2>
+    <p class="section-sub">Sin compromiso. Uno de nuestros asesores se comunicará contigo para entender tu proyecto.</p>
+
+    <div class="contacto-grid">
+      <div class="contacto-info">
+
+        <div class="contacto-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2C8.13 2 5 5.13 5 9c0 5.25 7 13 7 13s7-7.75 7-13c0-3.87-3.13-7-7-7zm0 9.5c-1.38 0-2.5-1.12-2.5-2.5s1.12-2.5 2.5-2.5 2.5 1.12 2.5 2.5-1.12 2.5-2.5 2.5z"/></svg>
+          </div>
+          <div>
+            <h5>Dirección</h5>
+            <p>Arboledas #30, San Bartolo Tenayuca<br />Tlalnepantla de Baz, Estado de México<br />C.P. 54150</p>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M6.62 10.79c1.44 2.83 3.76 5.14 6.59 6.59l2.2-2.2c.27-.27.67-.36 1.02-.24 1.12.37 2.33.57 3.57.57.55 0 1 .45 1 1V20c0 .55-.45 1-1 1-9.39 0-17-7.61-17-17 0-.55.45-1 1-1h3.5c.55 0 1 .45 1 1 0 1.25.2 2.45.57 3.57.11.35.03.74-.25 1.02l-2.2 2.2z"/></svg>
+          </div>
+          <div>
+            <h5>Teléfonos</h5>
+            <a href="tel:5553914604">(55) 5391-4604</a><br />
+            <a href="tel:5553914607">(55) 5391-4607</a>
+          </div>
+        </div>
+
+        <div class="contacto-item">
+          <div class="icon">
+            <svg viewBox="0 0 24 24"><path d="M20 4H4c-1.1 0-2 .9-2 2v12c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2zm0 4l-8 5-8-5V6l8 5 8-5v2z"/></svg>
+          </div>
+          <div>
+            <h5>Correo electrónico</h5>
+            <a href="mailto:ventas@esme.mx">ventas@esme.mx</a>
+          </div>
+        </div>
+
+      </div>
+
+      <div class="contacto-form">
+        <h3>Cuéntanos tu proyecto</h3>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Nombre</label>
+            <input type="text" placeholder="Tu nombre" />
+          </div>
+          <div class="form-group">
+            <label>Empresa</label>
+            <input type="text" placeholder="Tu empresa (opcional)" />
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label>Teléfono</label>
+            <input type="tel" placeholder="(55) 0000-0000" />
+          </div>
+          <div class="form-group">
+            <label>Correo electrónico</label>
+            <input type="email" placeholder="correo@empresa.com" />
+          </div>
+        </div>
+        <div class="form-group">
+          <label>Servicio de interés</label>
+          <select>
+            <option value="">Selecciona un servicio...</option>
+            <option>Puerta Automática Levadiza</option>
+            <option>Puerta Automática Abatible</option>
+            <option>Puerta Automática Corrediza</option>
+            <option>Cortinas Metálicas</option>
+            <option>Herrería Industrial</option>
+            <option>Estructuras Metálicas</option>
+            <option>Mantenimiento</option>
+            <option>Otro</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label>Descripción del proyecto</label>
+          <textarea placeholder="Describe brevemente tu proyecto: dimensiones aproximadas, uso, ubicación, etc."></textarea>
+        </div>
+        <button class="form-submit">Enviar solicitud</button>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<!-- ── FOOTER ─────────────────────────────────────── -->
+<footer>
+  <div class="footer-inner">
+    <div class="footer-logo">
+      <img src="logo-main.jpg" alt="ESME - Estructuras Mecánicas de México" />
+    </div>
+    <p>&copy; 2024 ESME Estructuras Mecánicas de México, S.A. de C.V. Todos los derechos reservados.</p>
+    <ul class="footer-links">
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#servicios">Servicios</a></li>
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </div>
+</footer>
+
+</body>
+</html>
