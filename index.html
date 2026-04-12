@@ -9,7 +9,7 @@
   <meta http-equiv="X-Frame-Options" content="DENY" />
   <meta http-equiv="X-Content-Type-Options" content="nosniff" />
   <meta http-equiv="Referrer-Policy" content="strict-origin-when-cross-origin" />
-  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'none'; frame-ancestors 'none';" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src 'self' data:; script-src 'self' 'unsafe-inline'; frame-ancestors 'none';" />
 
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -1076,7 +1076,8 @@
           <label for="descripcion">Descripción del proyecto</label>
           <textarea id="descripcion" name="descripcion" placeholder="Describe brevemente tu proyecto: dimensiones aproximadas, uso, ubicación, etc." maxlength="2000"></textarea>
         </div>
-        <button type="submit" class="form-submit">Enviar solicitud</button>
+        <button type="submit" class="form-submit" id="btn-enviar">Enviar solicitud</button>
+        <p id="form-mensaje" style="margin-top:14px;font-size:14px;display:none;"></p>
         </form>
       </div>
 
@@ -1100,5 +1101,53 @@
   </div>
 </footer>
 
+<script>
+  document.querySelector('form').addEventListener('submit', async function (e) {
+    e.preventDefault();
+
+    const btn      = document.getElementById('btn-enviar');
+    const mensaje  = document.getElementById('form-mensaje');
+    const form     = e.target;
+
+    btn.disabled   = true;
+    btn.textContent = 'Enviando...';
+    mensaje.style.display = 'none';
+
+    const datos = {
+      nombre:      form.nombre.value,
+      empresa:     form.empresa.value,
+      telefono:    form.telefono.value,
+      email:       form.email.value,
+      servicio:    form.servicio.value,
+      descripcion: form.descripcion.value,
+    };
+
+    try {
+      const respuesta = await fetch('/api/contacto', {
+        method:  'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body:    JSON.stringify(datos),
+      });
+
+      const json = await respuesta.json();
+
+      if (respuesta.ok) {
+        mensaje.style.color   = '#397115';
+        mensaje.textContent   = json.mensaje;
+        form.reset();
+      } else {
+        mensaje.style.color   = '#c0392b';
+        mensaje.textContent   = json.error || 'Ocurrió un error. Intenta de nuevo.';
+      }
+    } catch {
+      mensaje.style.color   = '#c0392b';
+      mensaje.textContent   = 'No se pudo conectar con el servidor. Intenta más tarde.';
+    } finally {
+      mensaje.style.display = 'block';
+      btn.disabled          = false;
+      btn.textContent       = 'Enviar solicitud';
+    }
+  });
+</script>
 </body>
 </html>
